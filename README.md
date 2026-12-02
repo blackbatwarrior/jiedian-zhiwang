@@ -215,6 +215,8 @@ nodeking/
 │   ├── security.md         # 加固与密钥管理
 │   └── faq.md              # 排障
 ├── tools/
+│   ├── oneclick.sh         # 单台主机一条命令推过去装（Linux/macOS）
+│   ├── oneclick.ps1        # 同上（Windows）
 │   ├── vault.ps1           # 密钥加密备份（Windows）
 │   ├── vault-open.ps1      # 解密（Windows）
 │   ├── vault.sh            # 密钥加密备份（Linux/macOS）
@@ -222,6 +224,19 @@ nodeking/
 │   ├── batch-deploy.ps1    # 批量部署（Windows）
 │   └── batch-deploy.sh     # 批量部署（Linux/macOS）
 └── LICENSE
+```
+
+### 三种部署方式
+
+```bash
+# 1. 本机一条命令（最省事）
+bash tools/oneclick.sh root@203.0.113.10 --engine dual --all
+
+# 2. 登录服务器再跑
+ssh root@203.0.113.10 'bash install.sh --engine dual --all'
+
+# 3. 一次部署多台（先填 servers.txt）
+bash tools/batch-deploy.sh --engine dual --all
 ```
 
 ---
