@@ -1,8 +1,18 @@
-# 节点之王 · NodeKing
+<p align="center">
+  <img src="assets/logo.png" width="128" alt="节点之王 logo">
+</p>
 
-> 一条命令，把一台干净的 Ubuntu 服务器变成「能跑满带宽」的代理节点。
-> **每个协议都用最强实现**：REALITY 走 Xray 原版，HY2/TUIC 走 sing-box。
-> 顺手把 SSH 加固、把密钥加密存回本地。
+<h1 align="center">节点之王 · NodeKing</h1>
+
+<p align="center">
+  一条命令，把一台干净的 Ubuntu 服务器变成「能跑满带宽」的代理节点。<br>
+  <b>每个协议都用最强实现</b>：REALITY 走 Xray 原版，HY2/TUIC 走 sing-box。<br>
+  顺手把 SSH 加固、把密钥加密存回本地。
+</p>
+
+<p align="center">
+  <img src="assets/banner.jpg" alt="节点之王 — 一键拉满各种主流节点">
+</p>
 
 > 🤖 **给 AI / 自动化**：先读 [AGENTS.md](AGENTS.md)（不变量、已知坑、加协议改哪 4 处），
 > 紧凑索引见 [llms.txt](llms.txt)。改完必须跑 `bash install.sh --engine dual --all --config-only` 自检。
@@ -213,6 +223,9 @@ systemctl stop sshrevertsafe.timer && rm -f /root/ssh-revert.sh
 ├── install.sh              # 主安装脚本（自包含，可 curl 执行）
 ├── AGENTS.md               # ← 给 AI / 新维护者：不变量、已知坑、加协议改哪 4 处
 ├── llms.txt                # ← 给 LLM 的紧凑索引
+├── assets/
+│   ├── logo.png            # 项目 logo（256×256）
+│   └── banner.jpg          # GitHub 首页横幅（1600×533）
 ├── docs/
 │   ├── performance.md      # 实测数据与调优原理
 │   ├── protocols.md        # 协议选型与参数

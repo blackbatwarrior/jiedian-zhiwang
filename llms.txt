@@ -27,6 +27,7 @@ sudo bash install.sh --uninstall
 - [tools/vault.ps1](tools/vault.ps1) / [tools/vault.sh](tools/vault.sh): encrypt node credentials to a local `.nkenc` file.
 - [tools/oneclick.sh](tools/oneclick.sh): push install.sh to one host from your machine.
 - [tools/batch-deploy.sh](tools/batch-deploy.sh): deploy many hosts listed in `servers.txt`.
+- [assets/logo.png](assets/logo.png) / [assets/banner.jpg](assets/banner.jpg): brand assets used by README. Not used at runtime.
 
 ## Protocol → engine mapping
 
