@@ -2,10 +2,16 @@
 *.env
 credentials.env
 clash.yaml
+nodes.txt
 *.pem
 *.key
 id_*
 known_hosts
+
+# 密钥保险库
+*.nkenc
+*.tar.gz.enc
+nodeking-vault/
 
 # 本地批量清单
 servers.txt

@@ -115,3 +115,50 @@ sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
 | 多机负载均衡 | 线性叠加 | 运维复杂 |
 | 升级到 2~4 核 | 突破单核加密瓶颈 | 加钱 |
 | 调 `up_mbps/down_mbps` 匹配真实带宽 | brutal 才有效 | 填错反而更慢 |
+
+---
+
+## 六、v1.1 新增的调优项
+
+### 性能档位
+
+| 档位 | rmem/wmem max | `tcp_notsent_lowat` | `udp_mem` | 适合 |
+|---|---|---|---|---|
+| `balanced`（默认） | 128 MB | 256 KB | 32768/65536/131072 | 100M~500M 端口 |
+| `max` | 256 MB | 1 MB | 65536/131072/262144 | 500M+ 端口 |
+
+```bash
+sudo bash install.sh --engine dual --all --profile max --bw 500
+```
+
+### QUIC/UDP 缓冲（HY2/TUIC 专用）
+
+之前只调了 TCP 缓冲，HY2 走 UDP 会被内核默认的 UDP 缓冲卡住。v1.1 补上：
+
+```
+net.ipv4.udp_rmem_min = 16384
+net.ipv4.udp_wmem_min = 16384
+net.ipv4.udp_mem     = <min> <pressure> <max>   # 按档位
+net.core.optmem_max  = 131072
+```
+
+### 一个容易踩的反优化
+
+`tcp_notsent_lowat` **不是越大越好，也不是越小越好**：
+
+- 设太小（如 16KB）→ 发送队列被限死，**高 BDP 链路上吞吐直接腰斩**
+- 不设（默认 0xFFFFFFFF）→ 队列无限增长，bufferbloat
+- v1.1 取 256KB / 1MB 折中
+
+如果发现大文件下载反而变慢，先把它调大试试。
+
+### 双内核的开销
+
+`--engine dual` 跑两个进程（sing-box + xray），但：
+
+- 只有 REALITY 走 Xray，其余走 sing-box，**不会重复占用**
+- 每个进程独立 `LimitNOFILE=1048576`
+- 2 核机器实测无性能损失（两个进程的 CPU 峰值不重叠）
+
+只有极端高并发（>5000 连接）时才需要考虑单内核。
+

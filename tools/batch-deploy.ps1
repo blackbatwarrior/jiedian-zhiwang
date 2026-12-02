@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 #  NodeKing - batch deploy (Windows PowerShell)
 #
 #  Requires: passwordless SSH to every target (ssh-copy-id / manual key install)
