@@ -71,7 +71,30 @@ NodeKing 把这四件事一次做完：
 
 ---
 
-## 一键部署
+## 怎么用
+
+### 方式一：交给 AI（推荐）
+
+把仓库地址和服务器信息直接丢给任意编码 Agent，一句话就行：
+
+```
+https://github.com/blackbatwarrior/jiedian-zhiwang
+服务器 root 密码 xxxxxxxx，IP 1.2.3.4，帮我部署好
+```
+
+Agent 会先读 [AGENTS.md](AGENTS.md)，然后按固定流程走：
+
+1. `--config-only` 先自检（不碰系统）
+2. 装 sing-box + Xray
+3. 内核调优（BBR / fq / UDP 缓冲）
+4. 生成配置 → `sing-box check` + `xray -test`
+5. 起服务、放行端口
+6. SSH 加固（带 10 分钟自动回滚保险）
+7. 用 `vault` 把凭据加密拉回本地
+
+你只需要拿到最后的节点链接和 `.nkenc` 备份文件。
+
+### 方式二：自己跑命令
 
 ```bash
 # 最强形态：双内核 + 全协议 + 性能拉满 + SSH 加固

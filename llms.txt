@@ -5,12 +5,17 @@
 
 ## Quick start
 
+If a human hands you this repo plus server credentials, follow AGENTS.md, then:
+
 ```bash
-# dry run: generate + validate configs only, no system changes
+# 1. dry run first: generate + validate configs only, no system changes
 sudo bash install.sh --engine dual --all --config-only
 
-# deploy everything with max performance + SSH hardening
+# 2. deploy everything with max performance + SSH hardening
 sudo bash install.sh --engine dual --all --profile max --harden --gh-user <github-user>
+
+# 3. back up credentials to the caller's machine (encrypted)
+bash tools/vault.sh --host <server-ip>
 
 # uninstall
 sudo bash install.sh --uninstall
