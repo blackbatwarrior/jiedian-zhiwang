@@ -1,0 +1,11 @@
+# 统一换行符：Shell 脚本必须是 LF，否则 Linux 上 curl|bash 会因 \r 报错
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.ps1   text eol=crlf
+
+*.pem   binary
+*.key   binary
