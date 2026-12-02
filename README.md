@@ -4,6 +4,9 @@
 > **每个协议都用最强实现**：REALITY 走 Xray 原版，HY2/TUIC 走 sing-box。
 > 顺手把 SSH 加固、把密钥加密存回本地。
 
+> 🤖 **给 AI / 自动化**：先读 [AGENTS.md](AGENTS.md)（不变量、已知坑、加协议改哪 4 处），
+> 紧凑索引见 [llms.txt](llms.txt)。改完必须跑 `bash install.sh --engine dual --all --config-only` 自检。
+
 ```bash
 bash install.sh --engine dual --all --profile max --harden --gh-user yourname
 ```
@@ -206,8 +209,10 @@ systemctl stop sshrevertsafe.timer && rm -f /root/ssh-revert.sh
 ## 目录结构
 
 ```
-nodeking/
+节点之王/
 ├── install.sh              # 主安装脚本（自包含，可 curl 执行）
+├── AGENTS.md               # ← 给 AI / 新维护者：不变量、已知坑、加协议改哪 4 处
+├── llms.txt                # ← 给 LLM 的紧凑索引
 ├── docs/
 │   ├── performance.md      # 实测数据与调优原理
 │   ├── protocols.md        # 协议选型与参数

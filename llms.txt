@@ -1,0 +1,53 @@
+# 节点之王 · NodeKing
+
+> One-command proxy node deployer for Ubuntu/Debian.
+> Dual engine: REALITY → Xray-core, Hysteria2/TUIC/AnyTLS → sing-box.
+
+## Quick start
+
+```bash
+# dry run: generate + validate configs only, no system changes
+sudo bash install.sh --engine dual --all --config-only
+
+# deploy everything with max performance + SSH hardening
+sudo bash install.sh --engine dual --all --profile max --harden --gh-user <github-user>
+
+# uninstall
+sudo bash install.sh --uninstall
+```
+
+## Files
+
+- [install.sh](install.sh): the only installer. Self-contained. Flags: `--engine singbox|dual|xray`, `--proto`, `--profile balanced|max`, `--bw`, `--port NAME=N`, `--sni`, `--harden`, `--config-only`, `--uninstall`.
+- [AGENTS.md](AGENTS.md): **read this before editing.** Invariants, known traps, how to add a protocol.
+- [docs/performance.md](docs/performance.md): measured throughput and tuning rationale.
+- [docs/protocols.md](docs/protocols.md): per-protocol parameters.
+- [docs/security.md](docs/security.md): SSH hardening and key vault.
+- [docs/faq.md](docs/faq.md): troubleshooting.
+- [tools/vault.ps1](tools/vault.ps1) / [tools/vault.sh](tools/vault.sh): encrypt node credentials to a local `.nkenc` file.
+- [tools/oneclick.sh](tools/oneclick.sh): push install.sh to one host from your machine.
+- [tools/batch-deploy.sh](tools/batch-deploy.sh): deploy many hosts listed in `servers.txt`.
+
+## Protocol → engine mapping
+
+| Protocol | Engine | Default port |
+|---|---|---|
+| VLESS-REALITY | Xray | 443/tcp |
+| Hysteria2 | sing-box | 8443/udp |
+| TUIC v5 | sing-box | 8445/udp |
+| AnyTLS | sing-box | 2088/tcp |
+| Trojan | sing-box | 2087/tcp |
+| Shadowsocks 2022 | sing-box | 8388/tcp+udp |
+| SOCKS5 | sing-box | 1080/tcp |
+
+## Invariants
+
+1. Shell scripts must be LF (`curl | bash` breaks on CRLF).
+2. `.ps1` files must be UTF-8 with BOM (PowerShell 5.1 misreads otherwise).
+3. Never commit credentials; `.gitignore` covers `*.env`, `*.pem`, `*.key`, `clash.yaml`, `*.nkenc`.
+4. Installer must be idempotent and must validate configs (`sing-box check` / `xray -test`) before starting services.
+5. SSH hardening must arm a 10-minute auto-revert timer first.
+
+## License
+
+MIT
