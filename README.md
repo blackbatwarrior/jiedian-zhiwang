@@ -47,7 +47,32 @@ NodeKing 把这三件事一次性做完：
 
 ## 一键部署
 
-### 方式一：直接跑（推荐）
+### 方式一：本机一条命令（真正的一键 SSH）⭐
+
+不用先登录服务器。在你自己的电脑上，一条命令推上去装好：
+
+```powershell
+# Windows
+.\tools\oneclick.ps1 203.0.113.10 --all
+
+# 指定密钥 / 非标端口 / 加固
+.\tools\oneclick.ps1 203.0.113.10:2222 -Key C:\Users\me\.ssh\id_ed25519 --all --harden --gh-user yourname
+```
+
+```bash
+# Linux / macOS
+bash tools/oneclick.sh root@203.0.113.10 --all
+bash tools/oneclick.sh -i ~/.ssh/id_ed25519 root@203.0.113.10 --proto hy2,reality
+```
+
+原理：`scp` 上传 `install.sh` → `ssh` 远端执行 → 终端直接打印节点信息。**前提是本机已能免密登录目标机。**
+
+```bash
+# 还没配免密？先来这一条
+ssh-copy-id root@203.0.113.10
+```
+
+### 方式二：登录服务器后跑（curl | bash）
 
 ```bash
 # 交互菜单
@@ -62,7 +87,9 @@ bash <(curl -fsSL https://raw.githubusercontent.com/USER/nodeking/main/install.s
   --proto hy2,reality --harden --pubkey "ssh-ed25519 AAAA... you@host"
 ```
 
-### 方式二：先下载再跑
+> ⚠️ 这条命令要等仓库推到 GitHub 并把 `USER` 换成你的用户名后才可用。
+
+### 方式三：先下载再跑
 
 ```bash
 git clone https://github.com/USER/nodeking.git
@@ -70,7 +97,7 @@ cd nodeking
 sudo bash install.sh --all
 ```
 
-### 方式三：先看会改什么
+### 方式四：先看会改什么
 
 ```bash
 # 只生成并校验配置，不装服务、不改系统（产物在 /tmp）
@@ -187,8 +214,10 @@ nodeking/
 │   ├── clash.md          # Clash 配置与常见问题
 │   └── faq.md            # 排障
 ├── tools/
-│   ├── batch-deploy.sh   # Linux/macOS 批量部署
-│   └── batch-deploy.ps1  # Windows 批量部署
+│   ├── oneclick.sh       # 单机一键 SSH 部署（Linux/macOS）
+│   ├── oneclick.ps1      # 单机一键 SSH 部署（Windows）
+│   ├── batch-deploy.sh   # 批量部署（Linux/macOS）
+│   └── batch-deploy.ps1  # 批量部署（Windows）
 └── LICENSE
 ```
 

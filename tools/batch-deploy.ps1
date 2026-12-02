@@ -1,13 +1,13 @@
 # =============================================================================
-#  批量部署（Windows PowerShell）
-#  前置：本机已能免密 SSH 登录目标机（ssh-copy-id / 手动装公钥）
+#  NodeKing - batch deploy (Windows PowerShell)
 #
-#  servers.txt 每行:  host[:port] [user]
-#  例:
-#     203.0.113.10
-#     203.0.113.11:2222 root
+#  Requires: passwordless SSH to every target (ssh-copy-id / manual key install)
 #
-#  用法:
+#  servers.txt, one per line:  host[:port] [user]
+#    203.0.113.10
+#    203.0.113.11:2222 root
+#
+#  Usage:
 #     .\tools\batch-deploy.ps1
 #     .\tools\batch-deploy.ps1 --proto hy2,reality
 # =============================================================================
@@ -21,8 +21,8 @@ $remote  = '/root/nodeking-install.sh'
 
 $installArgs = if ($args.Count -gt 0) { $args -join ' ' } else { '--all' }
 
-if (-not (Test-Path $list))    { throw "缺少 $list" }
-if (-not (Test-Path $install)) { throw "缺少 $install" }
+if (-not (Test-Path $list))    { throw "missing $list (copy servers.txt.example)" }
+if (-not (Test-Path $install)) { throw "missing $install" }
 
 $lines = Get-Content $list | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') }
 $total = 0; $okc = 0; $failc = 0; $failed = @()
@@ -35,32 +35,36 @@ foreach ($raw in $lines) {
     $target = $parts[0]
     $user   = if ($parts.Count -gt 1) { $parts[1] } else { 'root' }
 
-    $host = $target; $port = '22'
-    if ($target -match ':') { $host = ($target -split ':')[0]; $port = ($target -split ':')[1] }
+    $hostName = $target; $port = '22'
+    if ($target -match ':') { $hostName = ($target -split ':')[0]; $port = ($target -split ':')[1] }
 
     $total++
-    Write-Host "`n=== [$total] ${host}:${port} ($user) ===" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host ("=== [{0}] {1}:{2} ({3}) ===" -f $total, $hostName, $port, $user) -ForegroundColor Cyan
 
     try {
         scp -P $port -o BatchMode=yes -o StrictHostKeyChecking=accept-new `
-            $install "${user}@${host}:${remote}" 2>&1 | Out-Null
+            $install ("{0}@{1}:{2}" -f $user, $hostName, $remote) 2>&1 | Out-Null
 
-        $log = Join-Path $env:TEMP "nodeking-$host.log"
+        $log = Join-Path $env:TEMP ("nodeking-{0}.log" -f $hostName)
         ssh -p $port -o BatchMode=yes -o StrictHostKeyChecking=accept-new `
-            "${user}@${host}" "bash ${remote} ${installArgs}" 2>&1 | Tee-Object -FilePath $log
+            ("{0}@{1}" -f $user, $hostName) ("bash {0} {1}" -f $remote, $installArgs) 2>&1 |
+            Tee-Object -FilePath $log
 
-        if ($LASTEXITCODE -ne 0) { throw "远程执行失败 exit=$LASTEXITCODE" }
+        if ($LASTEXITCODE -ne 0) { throw "remote exit=$LASTEXITCODE" }
 
         $okc++
-        Write-Host "  OK  $host 完成（日志 $log）" -ForegroundColor Green
+        Write-Host ("  OK   {0} done (log {1})" -f $hostName, $log) -ForegroundColor Green
     }
     catch {
-        $failc++; $failed += $host
-        Write-Host "  FAIL $host : $($_.Exception.Message)" -ForegroundColor Red
+        $failc++
+        $failed += $hostName
+        Write-Host ("  FAIL {0} : {1}" -f $hostName, $_.Exception.Message) -ForegroundColor Red
     }
 }
 
-Write-Host "`n================================" -ForegroundColor Yellow
-Write-Host " 总计 $total  成功 $okc  失败 $failc"
-if ($failed.Count -gt 0) { Write-Host " 失败: $($failed -join ', ')" -ForegroundColor Red }
+Write-Host ""
+Write-Host "================================" -ForegroundColor Yellow
+Write-Host (" total {0}  ok {1}  fail {2}" -f $total, $okc, $failc)
+if ($failed.Count -gt 0) { Write-Host (" failed: " + ($failed -join ', ')) -ForegroundColor Red }
 Write-Host "================================" -ForegroundColor Yellow
