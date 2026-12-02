@@ -8,7 +8,7 @@
 > 紧凑索引见 [llms.txt](llms.txt)。改完必须跑 `bash install.sh --engine dual --all --config-only` 自检。
 
 ```bash
-bash install.sh --engine dual --all --profile max --harden --gh-user yourname
+bash install.sh --engine dual --all --profile max --harden --gh-user blackbatwarrior
 ```
 
 ---
@@ -65,11 +65,11 @@ NodeKing 把这四件事一次做完：
 
 ```bash
 # 最强形态：双内核 + 全协议 + 性能拉满 + SSH 加固
-bash <(curl -fsSL https://raw.githubusercontent.com/USER/nodeking/main/install.sh) \
-  --engine dual --all --profile max --harden --gh-user yourname
+bash <(curl -fsSL https://raw.githubusercontent.com/blackbatwarrior/jiedian-zhiwang/main/install.sh) \
+  --engine dual --all --profile max --harden --gh-user blackbatwarrior
 
 # 只要跨境最快的两个
-bash <(curl -fsSL https://raw.githubusercontent.com/USER/nodeking/main/install.sh) \
+bash <(curl -fsSL https://raw.githubusercontent.com/blackbatwarrior/jiedian-zhiwang/main/install.sh) \
   --engine dual --proto hy2,reality --harden --pubkey "ssh-ed25519 AAAA... you@host"
 
 # 先看会改什么（不装服务、不改系统）
