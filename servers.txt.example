@@ -1,0 +1,9 @@
+# 复制为 servers.txt 后填写（servers.txt 已被 .gitignore 忽略，不会入库）
+#
+# 每行: host[:port] [user]
+# user 省略时默认 root
+#
+# 示例：
+# 203.0.113.10
+# 203.0.113.11:2222 root
+# 198.51.100.7:22 root

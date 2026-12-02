@@ -1,0 +1,25 @@
+name: shellcheck
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check
+        run: |
+          bash -n install.sh
+          bash -n tools/batch-deploy.sh
+
+      - name: ShellCheck
+        uses: ludeeus/action-shellcheck@2.0.0
+        with:
+          scandir: '.'
+          ignore_paths: 'tools/batch-deploy.ps1'
+        env:
+          SHELLCHECK_OPTS: -e SC2086 -e SC1091 -e SC2155
